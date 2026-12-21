@@ -7,8 +7,9 @@ export const linkUrl = (data, code) => `https://view.${data.meta.domain}/${code}
 
 function copy(text) { try { navigator.clipboard?.writeText(text); } catch { /* clipboard blocked */ } }
 
-export function SalesLibrary({ data, assets, prospects, me, setViewer, createLinks, go }) {
-  const [f, setF] = useState({ stage: '', product: '', competitor: '', persona: '', type: '' });
+export function SalesLibrary({ data, assets, prospects, me, setViewer, createLinks, go, initialFilter, onFilterUsed }) {
+  const [f, setF] = useState(() => ({ stage: '', product: '', competitor: '', persona: '', type: '', ...(initialFilter ?? {}) }));
+  React.useEffect(() => { if (initialFilter) onFilterUsed?.(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [q, setQ] = useState('');
   const [tray, setTray] = useState([]);
   const [email, setEmail] = useState('');
@@ -48,6 +49,7 @@ export function SalesLibrary({ data, assets, prospects, me, setViewer, createLin
               <h3>{a.title}</h3>
               <p className="card-sum">{a.summary}</p>
               <Tags a={a} max={5} />
+              {a.source && <a className="src-link" href={a.source.url} target="_blank" rel="noreferrer">Live card in the {a.source.tool} ↗</a>}
               <div className="card-foot">
                 <span className="note">Reviewed {fmtDate(a.last_reviewed)}</span>
                 <div className="row">

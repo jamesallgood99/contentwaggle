@@ -230,7 +230,7 @@ export function AssetDrawer({ a, onClose, links, people, flags, data, assets, to
       <header className="page-head drawer-head">
         <div>
           <h1>{a.title}</h1>
-          <div className="meta-line"><StatusChip a={a} /><Audience folder={a.folder} /><span>{a.type}</span><span>Version {a.version}</span><span className="mono">{data.meta.storage} / {data.meta.root} / {a.folder === 'external' ? 'external-access' : 'internal-only'} / {a.file}</span></div>
+          <div className="meta-line"><StatusChip a={a} /><Audience folder={a.folder} /><span>{a.type}</span><span>Version {a.version}</span>{a.source ? <a href={a.source.url} target="_blank" rel="noreferrer">Synced from the {a.source.tool} ↗</a> : <span className="mono">{data.meta.storage} / {data.meta.root} / {a.folder === 'external' ? 'external-access' : 'internal-only'} / {a.file}</span>}</div>
         </div>
         <button className="btn" onClick={() => setViewer({ asset: a.id, internal: true })}><Icon name="play" />Preview snapshot</button>
       </header>
@@ -270,7 +270,7 @@ export function AssetDrawer({ a, onClose, links, people, flags, data, assets, to
                   <p><s>{f.text}</s></p>
                   <p className="claim-new"><b>Hivemind:</b> {f.fact.fact}</p>
                   {f.state === 'open' && <p className="claim-sugg"><b>Suggested:</b> {f.suggest}</p>}
-                  {f.state === 'open' && <div className="row"><button className="btn small accent" onClick={() => actions.resolveFlag(f.id, 'fixed', a.id)}>I fixed it in Drive</button><button className="btn small ghost" onClick={() => actions.resolveFlag(f.id, 'dismissed', a.id)}>Dismiss</button></div>}
+                  {f.state === 'open' && <div className="row"><button className="btn small accent" onClick={() => actions.resolveFlag(f.id, 'fixed', a.id)}>{a.source ? 'I fixed it in the CI Tracker' : 'I fixed it in Drive'}</button><button className="btn small ghost" onClick={() => actions.resolveFlag(f.id, 'dismissed', a.id)}>Dismiss</button></div>}
                 </div>
               ))}
             </div>
@@ -278,7 +278,7 @@ export function AssetDrawer({ a, onClose, links, people, flags, data, assets, to
 
           <div className="panel">
             <div className="panel-title">Snapshot of version {a.version}</div>
-            <p className="note" style={{ marginBottom: 10 }}>What reps and prospects see. Edits in {data.meta.storage} change nothing until the owner approves a new version.</p>
+            <p className="note" style={{ marginBottom: 10 }}>{a.source ? `What reps see in ContentWaggle. The card is written and approved in the ${a.source.tool}; each approved change there arrives here as a new version.` : `What reps and prospects see. Edits in ${data.meta.storage} change nothing until the owner approves a new version.`}</p>
             <div className="thumbs">
               {a.pages.map((p, i) => <button key={i} className="thumb" onClick={() => setViewer({ asset: a.id, internal: true, page: i })}><small>{i + 1}</small><b>{p.h}</b></button>)}
             </div>
@@ -308,7 +308,7 @@ export function AssetDrawer({ a, onClose, links, people, flags, data, assets, to
             <div className="row wrap" style={{ marginTop: 12 }}>
               {(a.status === 'review' || a.status === 'live') && <button className="btn small" onClick={() => actions.confirmReviewed(a.id)}><Icon name="check" />Confirm still current</button>}
               {a.status === 'scheduled' && <button className="btn small" onClick={() => actions.goLiveNow(a.id)}>Go live now</button>}
-              {a.status !== 'obsolete' && a.status !== 'pending' && <button className="btn small ghost" onClick={() => actions.moveFolder(a.id)}>Move to {a.folder === 'external' ? 'internal-only' : 'external-access'}</button>}
+              {a.status !== 'obsolete' && a.status !== 'pending' && !a.source && <button className="btn small ghost" onClick={() => actions.moveFolder(a.id)}>Move to {a.folder === 'external' ? 'internal-only' : 'external-access'}</button>}
             </div>
             {a.status !== 'obsolete' && (
               !confirmRetire ? <button className="btn small ghost danger" style={{ marginTop: 8 }} onClick={() => setConfirmRetire(true)}>Retire…</button> : (
@@ -356,7 +356,7 @@ export function StaleClaims({ data, flags, actions, setOpenAsset, person }) {
           <div key={fact.id} className="panel fact">
             <div className="fact-head">
               <span className="fact-icon"><Icon name="flag" /></span>
-              <div><b>{fact.fact}</b><small>{fact.source} · recorded in Hivemind {fmtDate(fact.date)} · claim {fact.claim}</small></div>
+              <div><b>{fact.fact}</b><small>{fact.url ? <a href={fact.url} target="_blank" rel="noreferrer">{fact.source} ↗</a> : fact.source} · recorded in Hivemind {fmtDate(fact.date)} · claim {fact.claim}</small></div>
             </div>
             <table className="data claims-table">
               <thead><tr><th>Asset and page</th><th>Still says</th><th>Suggested rewrite</th><th>Owner</th><th /></tr></thead>

@@ -75,12 +75,12 @@ function Signal({ assets, links }) {
   );
 }
 
-export default function Tour({ assets, links, flags, onGo }) {
+export default function Tour({ assets, links, flags, onGo, quiet }) {
   const [open, setOpen] = useState(false);
   const [i, setI] = useState(0);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).has('tour');
-    if (q || !seen()) setOpen(true);
+    if (q || (!seen() && !quiet)) setOpen(true);
     const onClick = (e) => { if (e.target.closest?.('[data-tour-open]')) { setI(0); setOpen(true); } };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);

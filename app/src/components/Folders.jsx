@@ -51,7 +51,7 @@ export default function Folders({ data, assets, drops, actions, person, me, setO
       <div className="drive">
         <div className="drive-path"><Icon name="docs" />{data.meta.storage} / {data.meta.root}</div>
         {FOLDERS.map((f) => {
-          const files = assets.filter((a) => a.folder === f.id).sort((a, b) => (a.created < b.created ? 1 : -1));
+          const files = assets.filter((a) => a.folder === f.id && !a.source).sort((a, b) => (a.created < b.created ? 1 : -1));
           return (
             <div key={f.id} className={`folder f-${f.id}`}>
               <div className="folder-head">
@@ -59,6 +59,7 @@ export default function Folders({ data, assets, drops, actions, person, me, setO
                 <div><b>/{f.name}</b><small>{f.who} · {files.length} files</small></div>
               </div>
               <p className="note folder-perm">{f.perm}</p>
+              {f.id === 'internal' && <p className="note folder-perm">Battlecards aren't files here: {assets.filter((a) => a.source).length} sync in from the <a href={data.meta.ci} target="_blank" rel="noreferrer">Competitive Intel Tracker</a> as internal-only assets.</p>}
               <ul className="files">
                 {files.map((a) => (
                   <li key={a.id} className={run?.id === a.id ? 'fresh' : ''}>

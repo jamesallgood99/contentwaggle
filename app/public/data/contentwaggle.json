@@ -8,7 +8,8 @@
   "storage": "Google Drive",
   "root": "Shared drives / Sales Enablement",
   "hivemind": "https://jamesallgood99.github.io/hivemind/",
-  "note": "Demo data only. Acme Corp and every person, prospect, competitor, customer and figure here are fictional, and match the Hivemind demo."
+  "note": "Demo data only. Acme Corp and every person, prospect, competitor, customer and figure here are fictional, and match the Hivemind demo.",
+  "ci": "https://jamesallgood99.github.io/competitive-intel-tracker/"
  },
  "people": [
   {
@@ -145,6 +146,11 @@
  ],
  "integrations": [
   {
+   "name": "Competitive Intel Tracker",
+   "state": "Connected",
+   "detail": "Battlecards sync in as internal-only assets, link back to the live card, and its change feed raises stale claims"
+  },
+  {
    "name": "Slack",
    "state": "Connected",
    "detail": "DMs to owners and reps, Ask the library (phase 2)"
@@ -264,7 +270,7 @@
    "type": "Battlecard",
    "folder": "internal",
    "status": "live",
-   "file": "Battlecard - Paystream.gdoc",
+   "file": "Synced from Competitive Intel Tracker: /battlecards/paystream/",
    "owner": "u2",
    "creator": "u2",
    "created": "2026-08-14",
@@ -296,7 +302,7 @@
      "h": "Where we win",
      "body": [
       "Matching accuracy: 98.6% vs 91% in head-to-head pilots",
-      "Live in 30 days vs 90",
+      "Median go-live of 21 days vs about 90",
       "Flat platform fee vs per-invoice billing"
      ]
     },
@@ -334,7 +340,11 @@
      "u5",
      "2026-12-04"
     ]
-   ]
+   ],
+   "source": {
+    "tool": "Competitive Intel Tracker",
+    "url": "https://jamesallgood99.github.io/competitive-intel-tracker/battlecards/paystream/"
+   }
   },
   {
    "id": "a3",
@@ -342,7 +352,7 @@
    "type": "Battlecard",
    "folder": "internal",
    "status": "live",
-   "file": "Battlecard - Ledgerly.gdoc",
+   "file": "Synced from Competitive Intel Tracker: /battlecards/ledgerly/",
    "owner": "u2",
    "creator": "u2",
    "created": "2026-08-20",
@@ -395,7 +405,11 @@
      "u4",
      "2026-12-03"
     ]
-   ]
+   ],
+   "source": {
+    "tool": "Competitive Intel Tracker",
+    "url": "https://jamesallgood99.github.io/competitive-intel-tracker/battlecards/ledgerly/"
+   }
   },
   {
    "id": "a4",
@@ -403,7 +417,7 @@
    "type": "Battlecard",
    "folder": "internal",
    "status": "live",
-   "file": "Battlecard - Tallyline.gdoc",
+   "file": "Synced from Competitive Intel Tracker: /battlecards/tallyline/",
    "owner": "u2",
    "creator": "u2",
    "created": "2026-07-30",
@@ -411,7 +425,7 @@
    "last_reviewed": "2026-10-28",
    "review_days": 30,
    "version": 2,
-   "summary": "Tallyline sells a long, services-heavy rollout. Win on time to go live and on a smaller implementation bill.",
+   "summary": "Tallyline sells a long, partner-led rollout and annual contracts from $60,000. Win on time to go live and on total cost.",
    "tags": {
     "product": [
      "Ledger platform"
@@ -432,8 +446,8 @@
     {
      "h": "Time to go live",
      "body": [
-      "Acme: 30 days on average",
-      "Tallyline: 4 to 6 months with a partner"
+      "Acme: 21 days median",
+      "Tallyline: about 5 months with a partner"
      ]
     },
     {
@@ -449,7 +463,11 @@
      "u4",
      "2026-11-30"
     ]
-   ]
+   ],
+   "source": {
+    "tool": "Competitive Intel Tracker",
+    "url": "https://jamesallgood99.github.io/competitive-intel-tracker/battlecards/tallyline/"
+   }
   },
   {
    "id": "a5",
@@ -1116,7 +1134,8 @@
      "text": "Paystream Standard costs $1.90 per invoice",
      "suggest": "Paystream Standard costs $2.40 per invoice, so we're cheaper above about 700 invoices a month."
     }
-   ]
+   ],
+   "url": "https://jamesallgood99.github.io/competitive-intel-tracker/battlecards/paystream/"
   },
   {
    "id": "h2",
@@ -1431,7 +1450,7 @@
      "h": "Why we won",
      "body": [
       "Predictable cost (11 of 18)",
-      "Live in 30 days (9 of 18)"
+      "Live in weeks (9 of 18)"
      ]
     },
     {

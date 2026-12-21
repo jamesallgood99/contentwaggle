@@ -290,3 +290,4 @@ table.data tr.done td { opacity: 0.55; }
   .events li > span:nth-child(3) { grid-column: 2; }
 }
 td.nowrap .row { flex-wrap: nowrap; }
+.src-link { font-size: 12.5px; font-weight: 600; }

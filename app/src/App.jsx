@@ -82,6 +82,22 @@ export default function App() {
       .then(setData)
       .catch(() => setLoadError('Could not load data/contentwaggle.json.'));
   }, []);
+  // Deep links from the other PMM OS tools: ?as=u3&preview=a8, ?asset=a2, ?as=u3&competitor=Paystream, ?view=stale
+  const [deep] = useState(() => { try { return Object.fromEntries(new URLSearchParams(window.location.search)); } catch { return {}; } });
+  const [libraryFilter, setLibraryFilter] = useState(() => (deep.competitor ? { competitor: deep.competitor } : null));
+  useEffect(() => {
+    if (!data) return;
+    const valid = (id) => data.people.some((p) => p.id === id);
+    let as = deep.as && valid(deep.as) ? deep.as : null;
+    if (deep.asset && !as) as = data.people.find((p) => p.id === viewAs)?.role === 'pmm' ? viewAs : 'u1';
+    if (as) { setViewAs(as); store.set('cw.viewAs', as); }
+    const pm = data.people.find((p) => p.id === (as ?? viewAs))?.role === 'pmm';
+    if (deep.view) setView(deep.view);
+    else if (as) setView(pm ? (deep.asset ? 'library' : 'home') : 'library');
+    if (deep.asset && pm !== false) setOpenAsset(deep.asset);
+    if (deep.preview) setViewer({ asset: deep.preview, internal: true });
+    if (deep.as || deep.asset || deep.preview || deep.competitor) track('deep_link', { from: document.referrer ? new URL(document.referrer).hostname : 'direct' });
+  }, [data]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { track('page_view_tab', { tab: view }); }, [view]);
   useEffect(() => { if (!toast) return undefined; const t = setTimeout(() => setToast(null), 4200); return () => clearTimeout(t); }, [toast]);
 
@@ -302,14 +318,14 @@ export default function App() {
         {!openAsset && isPmm && view === 'stale' && <StaleClaims {...ctx} />}
         {!openAsset && isPmm && view === 'signals' && <Signals {...ctx} />}
         {!openAsset && isPmm && view === 'settings' && <Settings {...ctx} />}
-        {!isPmm && view === 'library' && <SalesLibrary {...ctx} createLinks={createLinks} />}
+        {!isPmm && view === 'library' && <SalesLibrary {...ctx} createLinks={createLinks} initialFilter={libraryFilter} onFilterUsed={() => setLibraryFilter(null)} />}
         {!isPmm && view === 'links' && <MyLinks {...ctx} recordOpen={recordOpen} nowStamp={nowStamp} />}
         {view === 'slack' && <SlackPanel {...ctx} messages={slack.filter((m) => m.to === viewAs)} />}
       </main>
 
       {viewer && <Viewer {...ctx} viewer={viewer} nowStamp={nowStamp} recordOpen={recordOpen} recordPages={recordPages} onClose={() => setViewer(null)} />}
       {toast && <div className="toast" role="status">{toast}</div>}
-      <Tour data={data} assets={assets} links={links} flags={flags} onGo={(as, v) => { if (as !== viewAs) switchView(as); go(v); }} />
+      <Tour data={data} assets={assets} links={links} flags={flags} quiet={Boolean(deep.as || deep.asset || deep.preview || deep.competitor)} onGo={(as, v) => { if (as !== viewAs) switchView(as); go(v); }} />
     </div>
   );
 }
